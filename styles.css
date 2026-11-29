@@ -241,10 +241,39 @@ h3 {
 }
 
 .logo {
-  padding: 7px 12px;
-  font-size: 15px;
-  font-weight: 700;
+  padding: 4px 12px;
   white-space: nowrap;
+  line-height: 1;
+}
+
+/* Wordmark: "sashank" with a tipped-over, extruded accent "h" */
+.logo-mark {
+  display: inline-block;
+  font-family: "Archivo Black", "Arial Black", sans-serif;
+  font-size: 23px;
+  letter-spacing: -0.045em;
+  color: var(--text);
+}
+
+.logo-h {
+  --depth: color-mix(in srgb, var(--accent) 40%, #000);
+  display: inline-block;
+  margin: 0 -0.03em;
+  font-size: 1.14em;
+  color: var(--accent);
+  transform: translateY(-0.12em) rotate(-9deg);
+  text-shadow:
+    0.012em 0.01em 0 var(--depth),
+    0.024em 0.02em 0 var(--depth),
+    0.036em 0.03em 0 var(--depth),
+    0.048em 0.04em 0 var(--depth),
+    0.06em 0.05em 0 var(--depth),
+    0.072em 0.06em 0 var(--depth);
+  transition: transform 0.4s var(--ease-out);
+}
+
+.logo:hover .logo-h {
+  transform: translateY(-0.18em) rotate(-16deg);
 }
 
 .nav {
