@@ -82,33 +82,28 @@
   </header>
 
   <section class="hero" id="hero" aria-label="Introduction">
-    <div class="hero-grid" aria-hidden="true"></div>
-
-    <div class="hero-visual" aria-hidden="true">
-      <div class="hero-canvas" id="hero-canvas"></div>
-      <div class="orb"></div>
-    </div>
-
-    <div class="hero-frame">
+    <div class="hero-inner">
       <figure class="hero-photo">
         <img src="assets/sashank.jpg" width="800" height="1000" fetchpriority="high" decoding="async"
              alt="Sashank Solasa in profile, wearing glasses and a navy blazer, outdoors" />
       </figure>
 
       <div class="hero-copy">
-        <h1 class="hero-headline" aria-label="Sashank Solasa">
-          <span class="hero-line" data-text="Sashank" aria-hidden="true">Sashank</span>
-          <span class="hero-line" data-text="Solasa" aria-hidden="true">Solasa</span>
+        <h1 class="hero-name" aria-label="Sashank Solasa">
+          <span aria-hidden="true">Sas<span class="hero-h">h</span>ank</span>
+          <span aria-hidden="true">Solasa<span class="hero-dot">.</span></span>
         </h1>
         <ul class="hero-roles">
-          <li>Backend &amp; AI Developer</li>
-          <li>Cross-platform Mobile App Developer</li>
+          <li><span class="role-num" aria-hidden="true">01</span>Backend &amp; AI Developer</li>
+          <li><span class="role-num" aria-hidden="true">02</span>Cross-platform Mobile App Developer</li>
         </ul>
+        <div class="hero-actions">
+          <a class="hero-btn hero-btn-primary" href="#contact">Get in touch <span aria-hidden="true">→</span></a>
+        </div>
       </div>
     </div>
 
-
-    <a class="resume-cta" href="assets/Sashank_Solasa_Resume.pdf" data-resume>View resume</a>
+    <a class="hero-scroll" href="#about" aria-label="Scroll to About"><span aria-hidden="true"></span></a>
   </section>
 
   <main id="main">

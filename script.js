@@ -11,7 +11,7 @@
      portfolio:themechange  the theme switched (detail.theme: "ink" | "paper")
 
    State classes (consumed by styles.css)
-     html.js  body.ready  body.has-3d  .in  .lit  .reached  .open
+     html.js  body.ready  .in  .lit  .reached  .open
    ========================================================================== */
 
 const REDUCED_MOTION = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -139,7 +139,7 @@ const loader = {
         hello.classList.remove("out", "write");
         void hello.offsetWidth; // restart the write-on animation
         hello.classList.add("write");
-      }, 140);
+      }, 60);
     };
 
     const show = (i) => {
@@ -161,7 +161,7 @@ const loader = {
 
     let value = 0;
     const timer = setInterval(() => {
-      value = Math.min(100, value + 1 + Math.floor(Math.random() * 3));
+      value = Math.min(100, value + 1 + Math.floor(Math.random() * 5));
       count.textContent = value + "%";
       greet(Math.min(greetings.length - 1, Math.floor((value / 100) * greetings.length)));
 
@@ -174,9 +174,9 @@ const loader = {
 
       if (value >= 100) {
         clearInterval(timer);
-        setTimeout(markReady, 350);
+        setTimeout(markReady, 200);
       }
-    }, 100);
+    }, 55);
   },
 };
 
@@ -309,79 +309,6 @@ const nav = {
       if (now === "bottom" && lastId) setCurrent(lastId);
       if (now === "hero") setCurrent(null);
     });
-  },
-};
-
-/** Hero: isolated Three.js scene and the spotlight name. */
-const hero = {
-  name: "hero",
-
-  init() {
-    this.spotlight();
-    const onReady = () => this.scene();
-    if (document.body.classList.contains("ready")) onReady();
-    else bus.on(EVENTS.ready, onReady, { once: true });
-  },
-
-  /** The WebGL scene is a separate module loaded on demand. If the CDN, the
-   *  module or WebGL is unavailable the CSS orb simply stays. */
-  async scene() {
-    const container = $("#hero-canvas");
-    if (!container) return;
-    try {
-      const { mountHeroScene } = await import("./hero3d.js");
-      mountHeroScene(container, { reducedMotion: REDUCED_MOTION });
-    } catch (err) {
-      console.warn("[portfolio] hero scene unavailable, using fallback", err);
-    }
-  },
-
-  /** One virtual light, aimed at each headline line from its own position.
-   *  It follows the cursor; with no pointer it wanders on its own. */
-  spotlight() {
-    const stage = $("#hero");
-    const frame = $(".hero-frame");
-    const lines = $$(".hero-line");
-    if (!stage || !frame || !lines.length) return;
-
-    const aim = (clientX, clientY) =>
-      lines.forEach((el) => {
-        const r = el.getBoundingClientRect();
-        el.style.setProperty("--hx", ((clientX - r.left) / r.width) * 100 + "%");
-        el.style.setProperty("--hy", ((clientY - r.top) / r.height) * 100 + "%");
-      });
-
-    const aimInFrame = (fx, fy) => {
-      const r = frame.getBoundingClientRect();
-      aim(r.left + r.width * fx, r.top + r.height * fy);
-    };
-
-    let lastMove = 0;
-    let visible = true;
-
-    stage.addEventListener("pointermove", (e) => {
-      lastMove = performance.now();
-      aim(e.clientX, e.clientY);
-    });
-
-    if (REDUCED_MOTION) {
-      aimInFrame(0.5, 0.45);
-      return;
-    }
-
-    if ("IntersectionObserver" in window) {
-      new IntersectionObserver((entries) => {
-        visible = entries[0].isIntersecting;
-      }).observe(stage);
-    }
-
-    const wander = (t) => {
-      requestAnimationFrame(wander);
-      if (!visible || t - lastMove < 1800) return;
-      const s = t / 1000;
-      aimInFrame(0.5 + Math.sin(s * 0.7) * 0.42, 0.42 + Math.sin(s * 1.3 + 1.2) * 0.12);
-    };
-    requestAnimationFrame(wander);
   },
 };
 
@@ -608,7 +535,7 @@ const resume = {
 
 /* Boot -------------------------------------------------------------------- */
 
-[loader, header, theme, nav, hero, reveal, bio, journey, resume].forEach((service) => {
+[loader, header, theme, nav, reveal, bio, journey, resume].forEach((service) => {
   try {
     service.init();
   } catch (err) {
