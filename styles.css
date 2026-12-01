@@ -619,14 +619,14 @@ main {
   min-width: 0;
 }
 
-/* Name in the logo's typeface, with the same tipped accent "h" */
+/* Name, with the logo's tipped accent "h" */
 .hero-name {
   display: grid;
-  font-family: "Archivo Black", "Arial Black", sans-serif;
-  font-weight: 400;
-  font-size: clamp(48px, min(9.2vw, 15svh), 150px);
-  line-height: 0.95;
-  letter-spacing: -0.045em;
+  font-family: "Bricolage Grotesque", "Inter", system-ui, sans-serif;
+  font-weight: 800;
+  font-size: clamp(50px, min(9.6vw, 16svh), 156px);
+  line-height: 0.92;
+  letter-spacing: -0.04em;
   color: var(--text);
 }
 
@@ -653,10 +653,6 @@ main {
   transform: translateY(-0.12em) rotate(-15deg);
 }
 
-.hero-dot {
-  color: var(--accent);
-}
-
 /* What I do */
 .hero-roles {
   display: grid;
@@ -674,14 +670,6 @@ main {
   border-bottom: 1px solid var(--line);
   font-size: clamp(15px, 1.5vw, 19px);
   font-weight: 600;
-}
-
-.role-num {
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  color: var(--accent);
-  font-variant-numeric: tabular-nums;
 }
 
 .hero-actions {
