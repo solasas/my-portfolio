@@ -1006,6 +1006,127 @@ main {
   }
 }
 
+/* Projects: readable copy, pill links, quiet row highlight */
+#projects .index-row {
+  position: relative;
+  align-items: start;
+  isolation: isolate;
+}
+
+#projects .index-row::after {
+  content: "";
+  position: absolute;
+  inset: 0 calc(var(--gutter) * -0.5);
+  z-index: -1;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--surface) 70%, transparent);
+  opacity: 0;
+  transition: opacity var(--dur-base) ease;
+}
+
+#projects .index-title {
+  padding-top: 0.12em;
+}
+
+#projects .index-body {
+  gap: 14px;
+}
+
+#projects .index-body p {
+  max-width: 62ch;
+  line-height: 1.65;
+}
+
+.index-links {
+  gap: 10px;
+  margin-top: 2px;
+}
+
+.index-body a.plink,
+.plink {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px 8px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--text);
+  transition: color var(--dur-fast), border-color var(--dur-fast), background var(--dur-fast),
+    box-shadow var(--dur-fast);
+}
+
+.plink svg {
+  width: 15px;
+  height: 15px;
+  flex: none;
+}
+
+.plink-arrow {
+  display: inline-block;
+  color: var(--muted);
+  transition: transform 0.3s var(--ease-out), color var(--dur-fast);
+}
+
+.index-body a.plink:hover,
+.plink:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.plink:hover .plink-arrow {
+  color: inherit;
+  transform: translate(2px, -2px);
+}
+
+.plink:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.index-body a.plink-live {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.plink-live .plink-arrow {
+  color: inherit;
+}
+
+.index-body a.plink-live:hover {
+  background: color-mix(in srgb, var(--accent) 88%, var(--text));
+  color: var(--on-accent);
+  box-shadow: 0 10px 24px -12px color-mix(in srgb, var(--accent) 80%, transparent);
+}
+
+@media (hover: hover) {
+  #projects .index-row:hover::after {
+    opacity: 1;
+  }
+}
+
+.projects-more {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 28px;
+  margin-top: 32px;
+  padding: 20px 24px;
+  border: 1px dashed var(--line-strong);
+  border-radius: 14px;
+}
+
+.projects-more p {
+  max-width: 58ch;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
 /* 7. About ================================================================= */
 
 .lead {
