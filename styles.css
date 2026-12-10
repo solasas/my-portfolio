@@ -732,6 +732,21 @@ main {
   box-shadow: 0 12px 28px -14px color-mix(in srgb, var(--accent) 80%, transparent);
 }
 
+.hero-btn svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+
+.hero-btn-town svg {
+  color: var(--muted);
+  transition: color var(--dur-fast);
+}
+
+.hero-btn-town:hover svg {
+  color: var(--text);
+}
+
 .hero-btn span {
   display: inline-block;
   transition: transform 0.3s var(--ease-out);
